@@ -1,5 +1,5 @@
 #!/bin/bash
 
 PYTHON="/home/fuyuajin/miniforge3/envs/pytorch-env/bin/python"
-$PYTHON ./bw_test.py run --stream-elements 16384 --load-iterations 100 --num-repeat 150000
+HIP_VISIBLE_DEVICES=0 $PYTHON ./bw_test.py run --num-cu 304 --grid-multiplier 4 --stream-elements 16384 --load-iterations 100 --num-repeat 200000
 
